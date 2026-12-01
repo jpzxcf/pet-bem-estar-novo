@@ -1,5 +1,6 @@
 package br.edu.ifrs.petbemestar.web;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -8,6 +9,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import br.edu.ifrs.petbemestar.dominio.Animal;
 import br.edu.ifrs.petbemestar.dominio.Especie;
@@ -76,9 +78,13 @@ public class AnimalController {
         return "redirect:/animais";
     }
 
-    @PostMapping({"/animais/remover/{id}", "/bichos/remover/{id}"})
-    public String remover(@PathVariable Long id) {
-        animalService.remover(id);
+    @PostMapping("/animais/remover/{id}")
+    public String remover(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            animalService.remover(id);
+        } catch (DataIntegrityViolationException ex) {
+            redirectAttributes.addFlashAttribute("erro","Não é possível remover o animal pois ele possui atendimentos vinculados.");
+        }
         return "redirect:/animais";
     }
 

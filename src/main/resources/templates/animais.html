@@ -12,6 +12,8 @@
             <nav class="menu">
                 <a th:href="@{/clientes}">Clientes</a>
                 <a th:href="@{/animais}">Bichos</a>
+                <a th:href="@{/atendimentos}">Atendimentos</a>
+                <a th:href="@{/fidelidades}">Fidelidade</a>
                 <a th:href="@{/logout}">Sair</a>
             </nav>
         </div>
@@ -23,7 +25,7 @@
         <p class="acoes-topo">
             <a th:href="@{/animais/novo}" class="botao">Novo bicho</a>
         </p>
-
+			<p class="erro" th:if="${erro}" th:text="${erro}"></p>
         <table>
             <thead>
                 <tr>

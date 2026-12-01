@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Bicho - Pet Bem-Estar</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-conteudo">
+            <img th:src="@{/images/logo.jpg}" alt="Pet Bem-Estar" class="logo">
+            <nav class="menu">
+                <a th:href="@{/clientes}">Clientes</a>
+                <a th:href="@{/animais}">Bichos</a>
+                <a th:href="@{/atendimentos}">Atendimentos</a>
+                <a th:href="@{/fidelidades}">Fidelidade</a>
+                <a th:href="@{/logout}">Sair</a>
+            </nav>
+        </div>
+    </header>
+
+  <main class="conteudo">
+        <h1 th:text="${atendimento.id == null ? 'Novo Atendimento' : 'Editar Atendimento'}">Atendimento</h1>
+
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <form class="form-card"
+              th:classappend="${atendimento.id == null} ? ' form-card-centro' : ''"
+              th:action="@{/atendimentos/salvar}"
+              th:object="${atendimento}"
+              method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div>
+                <label for="nomeCliente">Cliente:</label>
+                <select id="nomeCliente" th:field="*{nomeCliente}" onchange="window.location.href = '?clienteId=' + this.value">
+                    <option value="">Selecione o cliente...</option>
+                    <option th:each="c : ${clientes}"
+                            th:value="${c.id}"
+                            th:text="${c.nome}">Cliente</option>
+                </select>
+                <span th:if="${#fields.hasErrors('nomeCliente')}" th:errors="*{nomeCliente}"></span>
+            </div>
+
+            <div>
+                <label for="animalAtendido">Animal atendido:</label>
+                <select id="animalAtendido"
+                        th:field="*{animalAtendido}"
+                        th:disabled="${atendimento.nomeCliente == null or atendimento.nomeCliente.id == null}">
+                    <option value="">Selecione um bicho</option>
+                    <option th:each="a : ${animais}"
+                            th:value="${a.id}"
+                            th:text="${a.nome}">Animal</option>
+                </select>
+                <span th:if="${#fields.hasErrors('animalAtendido')}" th:errors="*{animalAtendido}"></span>
+            </div>
+
+            <div>
+                <label for="dataAtendimento">Data e hora do atendimento:</label>
+                <input type="datetime-local" id="dataAtendimento" th:field="*{dataAtendimento}">
+                <span th:if="${#fields.hasErrors('dataAtendimento')}" th:errors="*{dataAtendimento}"></span>
+            </div>
+
+            <div class="form-acoes">
+                <button type="submit">Salvar</button>
+                <a th:href="@{/atendimentos}" class="botao botao-secundario">Voltar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

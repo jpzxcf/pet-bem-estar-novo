@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Atendimentos - Pet Bem-Estar</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-conteudo">
+            <img th:src="@{/images/logo.jpg}" alt="Pet Bem-Estar" class="logo">
+            <nav class="menu">
+                <a th:href="@{/clientes}">Clientes</a>
+                <a th:href="@{/animais}">Bichos</a>
+                <a th:href="@{/atendimentos}">Atendimentos</a>
+                <a th:href="@{/fidelidades}">Fidelidade</a>
+                <a th:href="@{/logout}">Sair</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <h1>Atendimentos</h1>
+
+        <p class="acoes-topo">
+            <a th:href="@{/atendimentos/novo}" class="botao">Novo atendimento</a>
+        </p>
+
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <form class="barra-busca" th:action="@{/atendimentos}" method="get">
+            <input type="text" name="nome" th:value="${nomeBusca}" placeholder="Buscar por nome do cliente">
+            <div class="busca-acoes">
+                <button type="submit" class="botao">Buscar</button>
+                <a th:href="@{/atendimentos}" class="botao-secundario">Limpar</a>
+            </div>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Animal</th>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="atendimento : ${atendimentos}">
+                    <td th:text="${atendimento.id}"></td>
+                    <td th:text="${atendimento.nomeCliente != null ? atendimento.nomeCliente.nome : ''}"></td>
+                    <td th:text="${atendimento.animalAtendido != null ? atendimento.animalAtendido.nome : ''}"></td>
+                    <td th:text="${atendimento.dataAtendimento != null ? #temporals.format(atendimento.dataAtendimento, 'dd/MM/yyyy') : ''}"></td>
+                    <td th:text="${atendimento.dataAtendimento != null ? #temporals.format(atendimento.dataAtendimento, 'HH:mm') : ''}"></td>
+                    <td>
+                        <a th:href="@{/atendimentos/editar/{id}(id=${atendimento.id})}" class="botao">Editar</a>
+                        <form th:action="@{/atendimentos/remover/{id}(id=${atendimento.id})}" method="post" style="display:inline;">
+                            <input type="hidden" name="id" th:value="${atendimento.id}">
+                            <button type="submit" class="botao-secundario">Remover</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

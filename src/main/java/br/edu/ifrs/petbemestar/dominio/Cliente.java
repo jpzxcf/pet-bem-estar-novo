@@ -26,6 +26,7 @@ public class Cliente {
     @NotBlank(message = "O telefone é obrigatório")
     private String telefone;
 
+    @NotBlank(message = "O email é obrigatório")
     private String email;
 
     @JsonIgnore
