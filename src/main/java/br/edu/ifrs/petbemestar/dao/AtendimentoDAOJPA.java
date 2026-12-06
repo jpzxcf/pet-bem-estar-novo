@@ -1,5 +1,6 @@
 package br.edu.ifrs.petbemestar.dao;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -88,5 +89,35 @@ public class AtendimentoDAOJPA implements AtendimentoDAO {
 	                .setParameter("ignorarId", ignorarId)
 	                .getSingleResult();
 	        return total != null && total > 0;
+	    }
+
+	    @Override
+	    public List<Atendimento> listarRealizadosNoPeriodo(LocalDateTime inicio, LocalDateTime fim) {
+	        return em.createQuery(
+	                "SELECT a FROM Atendimento a " +
+	                "WHERE a.status = :realizado " +
+	                "AND a.dataAtendimento >= :inicio " +
+	                "AND a.dataAtendimento < :fim " +
+	                "ORDER BY a.dataAtendimento DESC",
+	                Atendimento.class)
+	                .setParameter("realizado", StatusAtendimento.REALIZADO)
+	                .setParameter("inicio", inicio)
+	                .setParameter("fim", fim)
+	                .getResultList();
+	    }
+
+	    @Override
+	    public BigDecimal calcularFaturamentoNoPeriodo(LocalDateTime inicio, LocalDateTime fim) {
+	        BigDecimal total = em.createQuery(
+	                "SELECT COALESCE(SUM(a.valor), 0) FROM Atendimento a " +
+	                "WHERE a.status = :realizado " +
+	                "AND a.dataAtendimento >= :inicio " +
+	                "AND a.dataAtendimento < :fim",
+	                BigDecimal.class)
+	                .setParameter("realizado", StatusAtendimento.REALIZADO)
+	                .setParameter("inicio", inicio)
+	                .setParameter("fim", fim)
+	                .getSingleResult();
+	        return total != null ? total : BigDecimal.ZERO;
 	    }
 }

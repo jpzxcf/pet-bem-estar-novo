@@ -191,6 +191,7 @@ input[type="email"],
 input[type="password"],
 input[type="number"],
 input[type="date"],
+input[type="month"],
 input[type="time"],
 input[type="datetime-local"],
 select {
@@ -366,4 +367,34 @@ body.pagina-login {
     padding: 4px 6px;
     font-size: 12px;
     width: auto;
+}
+
+.resumo-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.card-resumo {
+    flex: 1;
+    min-width: 200px;
+    background-color: #FFFFFF;
+    border-left: 4px solid #2E8B7A;
+    border-radius: 6px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 4px rgba(59, 58, 54, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-rotulo {
+    font-size: 13px;
+    color: #6b675f;
+}
+
+.card-valor {
+    font-size: 24px;
+    color: #2E8B7A;
 }

@@ -1,6 +1,9 @@
 package br.edu.ifrs.petbemestar.service;
 
+import java.math.BigDecimal;
 import java.time.DayOfWeek;
+import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -85,6 +88,18 @@ public class AtendimentoService {
 
 	public List<Atendimento> listarPorAnimal(Long animalId) {
 		return AtendimentoDAO.listarPorAnimal(animalId);
+	}
+
+	public List<Atendimento> listarRealizadosNoMes(YearMonth mes) {
+		LocalDateTime inicio = mes.atDay(1).atStartOfDay();
+		LocalDateTime fim = mes.plusMonths(1).atDay(1).atStartOfDay();
+		return AtendimentoDAO.listarRealizadosNoPeriodo(inicio, fim);
+	}
+
+	public BigDecimal calcularFaturamentoMensal(YearMonth mes) {
+		LocalDateTime inicio = mes.atDay(1).atStartOfDay();
+		LocalDateTime fim = mes.plusMonths(1).atDay(1).atStartOfDay();
+		return AtendimentoDAO.calcularFaturamentoNoPeriodo(inicio, fim);
 	}
 	
 	public Atendimento buscarPorId(Long id) {

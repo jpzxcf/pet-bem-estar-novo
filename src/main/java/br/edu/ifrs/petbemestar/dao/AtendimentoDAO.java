@@ -1,5 +1,6 @@
 package br.edu.ifrs.petbemestar.dao;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -15,4 +16,6 @@ public interface AtendimentoDAO {
 	List<Atendimento> listarPorCliente(Long clienteId);
 	List<Atendimento> listarPorAnimal(Long animalId);
 	boolean existeConflitoHorario(LocalDateTime dataAtendimento, Long ignorarId);
+	List<Atendimento> listarRealizadosNoPeriodo(LocalDateTime inicio, LocalDateTime fim);
+	BigDecimal calcularFaturamentoNoPeriodo(LocalDateTime inicio, LocalDateTime fim);
 }

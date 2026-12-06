@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Faturamento Mensal - Pet Bem-Estar</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a th:href="@{/}"><img th:src="@{/images/logo.jpg}" alt="Pet Bem-Estar" class="logo"></a>
+            <nav class="menu">
+                <a th:href="@{/clientes}">Clientes</a>
+                <a th:href="@{/animais}">Bichos</a>
+                <a th:href="@{/atendimentos}">Atendimentos</a>
+                <a th:href="@{/faturamento}">Faturamento</a>
+                <a th:href="@{/fidelidades}">Fidelidade</a>
+                <a th:href="@{/logout}">Sair</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <h1>Faturamento Mensal</h1>
+
+        <form class="barra-busca" th:action="@{/faturamento}" method="get">
+            <input type="month" name="mes" th:value="${mesSelecionado}" aria-label="Selecionar mês">
+            <div class="busca-acoes">
+                <button type="submit" class="botao">Consultar</button>
+            </div>
+        </form>
+
+        <div class="resumo-cards">
+            <div class="card-resumo">
+                <span class="card-rotulo">Total recebido no mês (somente realizados)</span>
+                <strong class="card-valor"
+                        th:text="${'R$ ' + #numbers.formatDecimal(totalFaturamento, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
+            </div>
+            <div class="card-resumo">
+                <span class="card-rotulo">Atendimentos realizados</span>
+                <strong class="card-valor" th:text="${quantidadeRealizados}">0</strong>
+            </div>
+        </div>
+
+        <p th:if="${atendimentos.isEmpty()}">Nenhum atendimento realizado encontrado para o mês selecionado.</p>
+
+        <table th:if="${!atendimentos.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Bicho</th>
+                    <th>Cliente</th>
+                    <th>Serviço</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="atendimento : ${atendimentos}">
+                    <td th:text="${#temporals.format(atendimento.dataAtendimento, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${#temporals.format(atendimento.dataAtendimento, 'HH:mm')}"></td>
+                    <td>
+                        <a th:if="${atendimento.animalAtendido != null}"
+                           th:href="@{/animais/{id}(id=${atendimento.animalAtendido.id})}"
+                           th:text="${atendimento.animalAtendido.nome}"></a>
+                    </td>
+                    <td th:text="${atendimento.nomeCliente != null ? atendimento.nomeCliente.nome : ''}"></td>
+                    <td th:text="${atendimento.tipoServico != null ? atendimento.tipoServico.descricao : ''}"></td>
+                    <td th:text="${'R$ ' + #numbers.formatDecimal(atendimento.valor, 1, 'POINT', 2, 'COMMA')}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
