@@ -22,32 +22,14 @@
     </header>
 
     <main class="conteudo">
-        <h1>Balcão — Olá, <span th:text="${session.usuarioLogado != null ? session.usuarioLogado.nomeUsuario : ''}"></span>!</h1>
+        <h1>Agenda de Hoje</h1>
 
         <p class="erro" th:if="${erro}" th:text="${erro}"></p>
-
-        <div class="resumo-cards">
-            <div class="card-resumo">
-                <span class="card-rotulo">Agenda de hoje (<span th:text="${#temporals.format(hoje, 'dd/MM/yyyy')}"></span>)</span>
-                <strong class="card-valor" th:text="${atendimentosHoje.size()}">0</strong>
-            </div>
-            <div class="card-resumo">
-                <span class="card-rotulo">Aguardando atendimento hoje</span>
-                <strong class="card-valor" th:text="${pendentesHoje}">0</strong>
-            </div>
-            <div class="card-resumo">
-                <span class="card-rotulo">Faturamento do mês</span>
-                <strong class="card-valor"
-                        th:text="${'R$ ' + #numbers.formatDecimal(faturamentoMes, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
-            </div>
-        </div>
 
         <p class="acoes-topo">
             <a th:href="@{/atendimentos/novo}" class="botao">Novo atendimento</a>
             <a th:href="@{/faturamento}" class="botao-secundario">Ver faturamento mensal</a>
         </p>
-
-        <h2>Agenda de Hoje</h2>
 
         <p th:if="${atendimentosHoje.isEmpty()}">Nenhum atendimento marcado para hoje.</p>
 
