@@ -11,8 +11,12 @@ O **Pet Bem-Estar** é uma aplicação web desenvolvida em Java com Spring Boot 
 ## Funcionalidades
 
 - **Autenticação de Usuários:** Cadastro de novos usuários, login e logout com proteção de rotas via interceptor e criptografia de senhas.
+- **Agenda de Hoje (Balcão):** Tela inicial (`Início`) exibindo os atendimentos do dia ordenados por horário, telefone do tutor e troca rápida de situação.
 - **Gerenciamento de Clientes:** Listagem, cadastro, visualização de detalhes, edição e remoção de clientes.
-- **Gerenciamento de Animais (Pets):** Cadastro, listagem, edição e remoção de animais vinculados aos seus respectivos clientes, com suporte a espécie e porte.
+- **Gerenciamento de Animais (Pets):** Cadastro, listagem, ficha do bicho com histórico de atendimentos (do mais recente para o mais antigo), edição e remoção de animais vinculados aos seus respectivos clientes, com suporte a espécie e porte.
+- **Gerenciamento de Atendimentos:** Agendamento escolhendo o bicho, tipo de serviço (`Banho`, `Tosa`, `Banho e Tosa`, `Consulta`), data, horário e valor; controle de situação (`Marcado`, `Realizado`, `Desmarcado`, `Faltou`); bloqueio de choque de horário (liberando quando desmarcado) e validação dos dias de consulta da Dra. Fernanda (terça, quinta e sábado).
+- **Faturamento Mensal:** Consulta do valor total recebido por mês, ano e dia opcional, somando apenas atendimentos realizados.
+- **Fidelidade de Clientes:** Acompanhamento da quantidade de atendimentos realizados por cliente.
 - **API/Rotas de Tutores:** Gerenciamento e consulta de tutores.
 
 ### O que foi feito em cada etapa
@@ -23,6 +27,11 @@ O **Pet Bem-Estar** é uma aplicação web desenvolvida em Java com Spring Boot 
 4. **A ficha do cliente:** Na lista de clientes, clicar no nome de um cliente abre a página `detalhe-cliente.html` com o nome, o telefone e todos os animais ligados a ele, buscados diretamente do banco por uma consulta JPQL no `AnimalDAOJPA` filtrando pelo id do cliente.
 5. **Login e cadastro de usuário:** Foram criados `Usuario`, `UsuarioDAO`, `UsuarioDAOJPA`, `UsuarioService`, `UsuarioPaginaController` e as telas `login.html` e `cadastro.html`. A senha é salva criptografada com hash (`BCryptPasswordEncoder`), o `LoginInterceptor` leva para a tela de login quem não estiver logado e, depois de entrar, aparece um link para sair (`/logout`).
 6. **A cara do Pet Bem-Estar:** A logo do petshop (`src/main/resources/static/images/logo.jpg`) foi colocada no topo de todas as páginas e o arquivo `src/main/resources/static/css/estilo.css` foi ligado a todo o sistema (inclusive login e cadastro) para deixar cabeçalho, botões, tabelas e mensagens de erro com o mesmo visual.
+7. **Agendamento completo de atendimentos:** Foram criados os enums `TipoServico` (`Banho`, `Tosa`, `Banho e Tosa`, `Consulta`) e `StatusAtendimento` (`Marcado`, `Realizado`, `Desmarcado`, `Faltou`), adicionados `tipoServico`, `valor` e `status` em `Atendimento`, e simplificado o formulário `form-atendimento.html` para escolher o bicho direto na lista com troca rápida de situação na tabela.
+8. **Regras de horário e dias da Dra. Fernanda:** O `AtendimentoService` e o `AtendimentoDAOJPA` passaram a impedir dois atendimentos no mesmo dia e horário (liberando o horário quando o atendimento anterior estiver `Desmarcado`) e a restringir serviços do tipo `Consulta` para terças, quintas e sábados, exibindo mensagens claras em caso de violação.
+9. **Histórico de atendimentos do bicho:** Criada a rota `/animais/{id}` e a página `detalhe-animal.html` exibindo os dados do bicho, do tutor e todos os atendimentos ordenados do mais recente para o mais antigo (`ORDER BY dataAtendimento DESC`).
+10. **Faturamento mensal:** Criados `FaturamentoController` (`/faturamento`) e `faturamento.html` com filtros separados para mês, dia (opcional) e ano, somando exclusivamente os atendimentos com situação `Realizado`.
+11. **Agenda de Hoje no balcão e Fidelidade:** Criado `HomeController` com a tela inicial `inicio.html` (acessível pela aba `Início`) mostrando os atendimentos do dia, telefone do tutor e alteração direta da situação, além da tela de `Fidelidade` contabilizando atendimentos realizados.
 ## Acesso ao Projeto
 
 ### Pré-requisitos
