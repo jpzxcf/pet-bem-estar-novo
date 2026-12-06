@@ -2,6 +2,7 @@ package br.edu.ifrs.petbemestar.service;
 
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.List;
@@ -100,6 +101,12 @@ public class AtendimentoService {
 		LocalDateTime inicio = mes.atDay(1).atStartOfDay();
 		LocalDateTime fim = mes.plusMonths(1).atDay(1).atStartOfDay();
 		return AtendimentoDAO.calcularFaturamentoNoPeriodo(inicio, fim);
+	}
+
+	public List<Atendimento> listarDoDia(LocalDate dia) {
+		LocalDateTime inicio = dia.atStartOfDay();
+		LocalDateTime fim = dia.plusDays(1).atStartOfDay();
+		return AtendimentoDAO.listarNoPeriodo(inicio, fim);
 	}
 	
 	public Atendimento buscarPorId(Long id) {

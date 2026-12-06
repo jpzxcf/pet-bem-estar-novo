@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Bem-Estar</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a th:href="@{/}"><img th:src="@{/images/logo.jpg}" alt="Pet Bem-Estar" class="logo"></a>
+            <nav class="menu">
+                <a th:href="@{/clientes}">Clientes</a>
+                <a th:href="@{/animais}">Bichos</a>
+                <a th:href="@{/atendimentos}">Atendimentos</a>
+                <a th:href="@{/faturamento}">Faturamento</a>
+                <a th:href="@{/fidelidades}">Fidelidade</a>
+                <a th:href="@{/logout}">Sair</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <h1>Balcão — Olá, <span th:text="${session.usuarioLogado != null ? session.usuarioLogado.nomeUsuario : ''}"></span>!</h1>
+
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <div class="resumo-cards">
+            <div class="card-resumo">
+                <span class="card-rotulo">Agenda de hoje (<span th:text="${#temporals.format(hoje, 'dd/MM/yyyy')}"></span>)</span>
+                <strong class="card-valor" th:text="${atendimentosHoje.size()}">0</strong>
+            </div>
+            <div class="card-resumo">
+                <span class="card-rotulo">Aguardando atendimento hoje</span>
+                <strong class="card-valor" th:text="${pendentesHoje}">0</strong>
+            </div>
+            <div class="card-resumo">
+                <span class="card-rotulo">Faturamento do mês</span>
+                <strong class="card-valor"
+                        th:text="${'R$ ' + #numbers.formatDecimal(faturamentoMes, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
+            </div>
+        </div>
+
+        <p class="acoes-topo">
+            <a th:href="@{/atendimentos/novo}" class="botao">Novo atendimento</a>
+            <a th:href="@{/faturamento}" class="botao-secundario">Ver faturamento mensal</a>
+        </p>
+
+        <h2>Agenda de Hoje</h2>
+
+        <p th:if="${atendimentosHoje.isEmpty()}">Nenhum atendimento marcado para hoje.</p>
+
+        <table th:if="${!atendimentosHoje.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Hora</th>
+                    <th>Bicho</th>
+                    <th>Tutor / Telefone</th>
+                    <th>Serviço</th>
+                    <th>Valor</th>
+                    <th>Situação</th>
+                    <th>Ações rápidas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="atendimento : ${atendimentosHoje}">
+                    <td th:text="${#temporals.format(atendimento.dataAtendimento, 'HH:mm')}"></td>
+                    <td>
+                        <a th:if="${atendimento.animalAtendido != null}"
+                           th:href="@{/animais/{id}(id=${atendimento.animalAtendido.id})}"
+                           th:text="${atendimento.animalAtendido.nome}"></a>
+                    </td>
+                    <td>
+                        <div th:text="${atendimento.nomeCliente != null ? atendimento.nomeCliente.nome : ''}"></div>
+                        <small th:if="${atendimento.nomeCliente != null}" th:text="${atendimento.nomeCliente.telefone}"></small>
+                    </td>
+                    <td th:text="${atendimento.tipoServico != null ? atendimento.tipoServico.descricao : ''}"></td>
+                    <td th:text="${'R$ ' + #numbers.formatDecimal(atendimento.valor, 1, 'POINT', 2, 'COMMA')}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="' badge-' + ${atendimento.status.name().toLowerCase()}"
+                              th:text="${atendimento.status.descricao}"></span>
+                    </td>
+                    <td>
+                        <div class="acoes-rapidas" th:if="${atendimento.status.name() == 'MARCADO'}">
+                            <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post">
+                                <input type="hidden" name="status" value="REALIZADO">
+                                <input type="hidden" name="origem" value="home">
+                                <button type="submit" class="botao-pequeno">Realizado</button>
+                            </form>
+                            <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post">
+                                <input type="hidden" name="status" value="FALTOU">
+                                <input type="hidden" name="origem" value="home">
+                                <button type="submit" class="botao-pequeno botao-perigo">Faltou</button>
+                            </form>
+                            <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post">
+                                <input type="hidden" name="status" value="DESMARCADO">
+                                <input type="hidden" name="origem" value="home">
+                                <button type="submit" class="botao-pequeno botao-secundario">Desmarcar</button>
+                            </form>
+                        </div>
+                        <a th:if="${atendimento.status.name() != 'MARCADO'}"
+                           th:href="@{/atendimentos}"
+                           class="botao-pequeno botao-secundario">Gerenciar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

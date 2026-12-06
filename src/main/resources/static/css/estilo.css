@@ -398,3 +398,26 @@ body.pagina-login {
     font-size: 24px;
     color: #2E8B7A;
 }
+
+.acoes-rapidas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.acoes-rapidas form {
+    margin: 0;
+}
+
+.botao-pequeno {
+    padding: 5px 9px;
+    font-size: 12px;
+}
+
+.botao-perigo {
+    background-color: #c62828;
+}
+
+.botao-perigo:hover {
+    background-color: #9e1f1f;
+}

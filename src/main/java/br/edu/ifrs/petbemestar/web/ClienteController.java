@@ -23,11 +23,6 @@ public class ClienteController {
         this.clienteService = clienteService;
     }
 
-    @GetMapping("/")
-    public String inicio() {
-        return "index";
-    }
-
     @GetMapping("/clientes")
     public String listar(Model model) {
         model.addAttribute("clientes", clienteService.listarTodos());

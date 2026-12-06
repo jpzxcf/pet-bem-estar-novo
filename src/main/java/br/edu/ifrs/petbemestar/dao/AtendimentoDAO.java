@@ -18,4 +18,5 @@ public interface AtendimentoDAO {
 	boolean existeConflitoHorario(LocalDateTime dataAtendimento, Long ignorarId);
 	List<Atendimento> listarRealizadosNoPeriodo(LocalDateTime inicio, LocalDateTime fim);
 	BigDecimal calcularFaturamentoNoPeriodo(LocalDateTime inicio, LocalDateTime fim);
+	List<Atendimento> listarNoPeriodo(LocalDateTime inicio, LocalDateTime fim);
 }

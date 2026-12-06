@@ -120,4 +120,17 @@ public class AtendimentoDAOJPA implements AtendimentoDAO {
 	                .getSingleResult();
 	        return total != null ? total : BigDecimal.ZERO;
 	    }
+
+	    @Override
+	    public List<Atendimento> listarNoPeriodo(LocalDateTime inicio, LocalDateTime fim) {
+	        return em.createQuery(
+	                "SELECT a FROM Atendimento a " +
+	                "WHERE a.dataAtendimento >= :inicio " +
+	                "AND a.dataAtendimento < :fim " +
+	                "ORDER BY a.dataAtendimento ASC",
+	                Atendimento.class)
+	                .setParameter("inicio", inicio)
+	                .setParameter("fim", fim)
+	                .getResultList();
+	    }
 }
