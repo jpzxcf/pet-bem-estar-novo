@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
 import br.edu.ifrs.petbemestar.dominio.Cliente;
+import br.edu.ifrs.petbemestar.dominio.StatusAtendimento;
 import br.edu.ifrs.petbemestar.service.AtendimentoService;
 import br.edu.ifrs.petbemestar.service.ClienteService;
 
@@ -42,7 +43,14 @@ public class FidelidadeController {
 	         }
 
 	         List<Atendimento> lista = atendimentoService.listarPorCliente(cliente.getId());
-	         int total = (lista != null) ? lista.size() : 0;
+	         int total = 0;
+	         if (lista != null) {
+	             for (Atendimento a : lista) {
+	                 if (a.getStatus() == StatusAtendimento.REALIZADO) {
+	                     total++;
+	                 }
+	             }
+	         }
 
 	         if (total > 0) {
 	             clientesComAtendimento.add(cliente);

@@ -15,7 +15,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
@@ -40,7 +39,6 @@ public class Atendimento {
     private TipoServico tipoServico;
 
     @NotNull(message = "A data e horário do atendimento são obrigatórios")
-    @FutureOrPresent(message = "A data não pode ser no passado")
     @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     @Column(name = "data_atendimento", nullable = false)
     private LocalDateTime dataAtendimento;
@@ -49,6 +47,11 @@ public class Atendimento {
     @DecimalMin(value = "0.01", message = "O valor deve ser maior que zero")
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal valor;
+
+    @NotNull(message = "A situação é obrigatória")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private StatusAtendimento status = StatusAtendimento.MARCADO;
 
     public Long getId() {
         return id;
@@ -96,5 +99,13 @@ public class Atendimento {
 
     public void setValor(BigDecimal valor) {
         this.valor = valor;
+    }
+
+    public StatusAtendimento getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusAtendimento status) {
+        this.status = status;
     }
 }

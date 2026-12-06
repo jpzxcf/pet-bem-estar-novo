@@ -329,3 +329,41 @@ body.pagina-login {
 .login-box button {
     width: 100%;
 }
+
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.badge-marcado {
+    background-color: #2E8B7A;
+}
+
+.badge-realizado {
+    background-color: #2e7d32;
+}
+
+.badge-desmarcado {
+    background-color: #8c857b;
+}
+
+.badge-faltou {
+    background-color: #c62828;
+}
+
+.status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.status-form select {
+    padding: 4px 6px;
+    font-size: 12px;
+    width: auto;
+}

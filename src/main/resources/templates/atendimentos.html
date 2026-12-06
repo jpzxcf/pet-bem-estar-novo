@@ -46,6 +46,7 @@
                     <th>Data</th>
                     <th>Hora</th>
                     <th>Valor</th>
+                    <th>Situação</th>
                     <th>Ações</th>
                 </tr>
             </thead>
@@ -58,6 +59,19 @@
                     <td th:text="${atendimento.dataAtendimento != null ? #temporals.format(atendimento.dataAtendimento, 'dd/MM/yyyy') : ''}"></td>
                     <td th:text="${atendimento.dataAtendimento != null ? #temporals.format(atendimento.dataAtendimento, 'HH:mm') : ''}"></td>
                     <td th:text="${atendimento.valor != null ? 'R$ ' + #numbers.formatDecimal(atendimento.valor, 1, 'POINT', 2, 'COMMA') : ''}"></td>
+                    <td>
+                        <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post" class="status-form">
+                            <span class="badge"
+                                  th:classappend="' badge-' + ${atendimento.status != null ? atendimento.status.name().toLowerCase() : 'marcado'}"
+                                  th:text="${atendimento.status != null ? atendimento.status.descricao : 'Marcado'}"></span>
+                            <select name="status" onchange="this.form.submit()" aria-label="Alterar situação">
+                                <option th:each="s : ${statusOpcoes}"
+                                        th:value="${s}"
+                                        th:text="${s.descricao}"
+                                        th:selected="${atendimento.status == s}"></option>
+                            </select>
+                        </form>
+                    </td>
                     <td>
                         <a th:href="@{/atendimentos/editar/{id}(id=${atendimento.id})}" class="botao">Editar</a>
                         <form th:action="@{/atendimentos/remover/{id}(id=${atendimento.id})}" method="post" style="display:inline;">

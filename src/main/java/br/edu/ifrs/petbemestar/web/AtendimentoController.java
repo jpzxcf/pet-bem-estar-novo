@@ -8,13 +8,16 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import br.edu.ifrs.petbemestar.dominio.Animal;
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
+import br.edu.ifrs.petbemestar.dominio.StatusAtendimento;
 import br.edu.ifrs.petbemestar.dominio.TipoServico;
 import br.edu.ifrs.petbemestar.service.AnimalService;
 import br.edu.ifrs.petbemestar.service.AtendimentoService;
 import br.edu.ifrs.petbemestar.service.ClienteService;
+import br.edu.ifrs.petbemestar.service.RegraDeNegocioException;
 import jakarta.validation.Valid;
 
 @Controller
@@ -33,6 +36,7 @@ public class AtendimentoController {
     private void carregarOpcoesFormulario(Model model) {
         model.addAttribute("animais", animalService.listarTodos());
         model.addAttribute("tiposServico", TipoServico.values());
+        model.addAttribute("statusOpcoes", StatusAtendimento.values());
     }
 
     @GetMapping("/atendimentos")
@@ -43,6 +47,7 @@ public class AtendimentoController {
             model.addAttribute("atendimentos", atendimentoService.listarTodos());
         }
         model.addAttribute("nomeBusca", nome);
+        model.addAttribute("statusOpcoes", StatusAtendimento.values());
         return "atendimentos";
     }
 
@@ -81,6 +86,22 @@ public class AtendimentoController {
             atendimentoService.salvar(atendimento);
         } else {
             atendimentoService.atualizar(atendimento);
+        }
+        return "redirect:/atendimentos";
+    }
+
+    @PostMapping("/atendimentos/{id}/status")
+    public String alterarStatus(@PathVariable Long id,
+                                @RequestParam StatusAtendimento status,
+                                @RequestParam(required = false) String origem,
+                                RedirectAttributes redirectAttributes) {
+        try {
+            atendimentoService.alterarStatus(id, status);
+        } catch (RegraDeNegocioException e) {
+            redirectAttributes.addFlashAttribute("erro", e.getMessage());
+        }
+        if ("home".equals(origem)) {
+            return "redirect:/";
         }
         return "redirect:/atendimentos";
     }

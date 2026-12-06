@@ -64,6 +64,16 @@
                 <span th:if="${#fields.hasErrors('valor')}" th:errors="*{valor}"></span>
             </div>
 
+            <div th:if="${atendimento.id != null}">
+                <label for="status">Situação:</label>
+                <select id="status" th:field="*{status}">
+                    <option th:each="s : ${statusOpcoes}"
+                            th:value="${s}"
+                            th:text="${s.descricao}">Situação</option>
+                </select>
+            </div>
+            <input type="hidden" th:if="${atendimento.id == null}" th:field="*{status}">
+
             <div class="form-acoes">
                 <button type="submit">Salvar</button>
                 <a th:href="@{/atendimentos}" class="botao botao-secundario">Voltar</a>
