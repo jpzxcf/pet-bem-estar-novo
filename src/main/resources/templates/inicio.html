@@ -42,7 +42,6 @@
                     <th>Serviço</th>
                     <th>Valor</th>
                     <th>Situação</th>
-                    <th>Ações rápidas</th>
                 </tr>
             </thead>
             <tbody>
@@ -63,28 +62,6 @@
                         <span class="badge"
                               th:classappend="' badge-' + ${atendimento.status.name().toLowerCase()}"
                               th:text="${atendimento.status.descricao}"></span>
-                    </td>
-                    <td>
-                        <div class="acoes-rapidas" th:if="${atendimento.status.name() == 'MARCADO'}">
-                            <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post">
-                                <input type="hidden" name="status" value="REALIZADO">
-                                <input type="hidden" name="origem" value="home">
-                                <button type="submit" class="botao-pequeno">Realizado</button>
-                            </form>
-                            <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post">
-                                <input type="hidden" name="status" value="FALTOU">
-                                <input type="hidden" name="origem" value="home">
-                                <button type="submit" class="botao-pequeno botao-perigo">Faltou</button>
-                            </form>
-                            <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post">
-                                <input type="hidden" name="status" value="DESMARCADO">
-                                <input type="hidden" name="origem" value="home">
-                                <button type="submit" class="botao-pequeno botao-secundario">Desmarcar</button>
-                            </form>
-                        </div>
-                        <a th:if="${atendimento.status.name() != 'MARCADO'}"
-                           th:href="@{/atendimentos}"
-                           class="botao-pequeno botao-secundario">Gerenciar</a>
                     </td>
                 </tr>
             </tbody>
