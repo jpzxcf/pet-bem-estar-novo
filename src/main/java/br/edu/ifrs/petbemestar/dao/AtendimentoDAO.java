@@ -13,5 +13,6 @@ public interface AtendimentoDAO {
 	void atualizar(Atendimento atendimento);
 	void remover(Long id);
 	List<Atendimento> listarPorCliente(Long clienteId);
+	List<Atendimento> listarPorAnimal(Long animalId);
 	boolean existeConflitoHorario(LocalDateTime dataAtendimento, Long ignorarId);
 }

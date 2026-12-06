@@ -62,6 +62,15 @@ public class AtendimentoDAOJPA implements AtendimentoDAO {
 	    }
 
 	    @Override
+	    public List<Atendimento> listarPorAnimal(Long animalId) {
+	        return em.createQuery(
+	                "SELECT a FROM Atendimento a WHERE a.animalAtendido.id = :animalId ORDER BY a.dataAtendimento DESC",
+	                Atendimento.class)
+	                .setParameter("animalId", animalId)
+	                .getResultList();
+	    }
+
+	    @Override
 	    public Atendimento buscarPorId(Long id) {
 	        return em.find(Atendimento.class, id);
 	    }

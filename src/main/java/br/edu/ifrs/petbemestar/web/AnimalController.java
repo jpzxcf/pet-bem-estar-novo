@@ -15,6 +15,7 @@ import br.edu.ifrs.petbemestar.dominio.Animal;
 import br.edu.ifrs.petbemestar.dominio.Especie;
 import br.edu.ifrs.petbemestar.dominio.Porte;
 import br.edu.ifrs.petbemestar.service.AnimalService;
+import br.edu.ifrs.petbemestar.service.AtendimentoService;
 import br.edu.ifrs.petbemestar.service.ClienteService;
 import jakarta.validation.Valid;
 
@@ -23,10 +24,12 @@ public class AnimalController {
 
     private final AnimalService animalService;
     private final ClienteService clienteService;
+    private final AtendimentoService atendimentoService;
 
-    public AnimalController(AnimalService animalService, ClienteService clienteService) {
+    public AnimalController(AnimalService animalService, ClienteService clienteService, AtendimentoService atendimentoService) {
         this.animalService = animalService;
         this.clienteService = clienteService;
+        this.atendimentoService = atendimentoService;
     }
 
     private void carregarOpcoesFormulario(Model model) {
@@ -39,6 +42,17 @@ public class AnimalController {
     public String listar(Model model) {
         model.addAttribute("animais", animalService.listarTodos());
         return "animais";
+    }
+
+    @GetMapping({"/animais/{id}", "/bichos/{id}"})
+    public String detalhar(@PathVariable Long id, Model model) {
+        Animal animal = animalService.buscarPorId(id);
+        if (animal == null) {
+            return "redirect:/animais";
+        }
+        model.addAttribute("animal", animal);
+        model.addAttribute("atendimentos", atendimentoService.listarPorAnimal(id));
+        return "detalhe-animal";
     }
 
     @GetMapping({"/animais/novo", "/bichos/novo"})

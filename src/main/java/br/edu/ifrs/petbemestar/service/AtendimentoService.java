@@ -82,6 +82,10 @@ public class AtendimentoService {
 	public List<Atendimento> listarPorCliente(Long clienteId) {
 		return AtendimentoDAO.listarPorCliente(clienteId);
 	}
+
+	public List<Atendimento> listarPorAnimal(Long animalId) {
+		return AtendimentoDAO.listarPorAnimal(animalId);
+	}
 	
 	public Atendimento buscarPorId(Long id) {
 		return AtendimentoDAO.buscarPorId(id);

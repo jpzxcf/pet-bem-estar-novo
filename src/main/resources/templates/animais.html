@@ -41,7 +41,9 @@
             <tbody>
                 <tr th:each="animal : ${animais}">
                     <td th:text="${animal.id}"></td>
-                    <td th:text="${animal.nome}"></td>
+                    <td>
+                        <a th:href="@{/animais/{id}(id=${animal.id})}" th:text="${animal.nome}"></a>
+                    </td>
                     <td th:text="${animal.raca}"></td>
                     <td th:text="${animal.especie}"></td>
                     <td th:text="${animal.porte}"></td>

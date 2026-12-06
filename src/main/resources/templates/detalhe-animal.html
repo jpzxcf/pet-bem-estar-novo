@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha do Bicho - Pet Bem-Estar</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-conteudo">
+            <img th:src="@{/images/logo.jpg}" alt="Pet Bem-Estar" class="logo">
+            <nav class="menu">
+                <a th:href="@{/clientes}">Clientes</a>
+                <a th:href="@{/animais}">Bichos</a>
+                <a th:href="@{/atendimentos}">Atendimentos</a>
+                <a th:href="@{/fidelidades}">Fidelidade</a>
+                <a th:href="@{/logout}">Sair</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <h1 th:text="${animal.nome}">Nome do Bicho</h1>
+
+        <p>
+            <strong>Espécie:</strong> <span th:text="${animal.especie}"></span> |
+            <strong>Raça:</strong> <span th:text="${animal.raca}"></span> |
+            <strong>Porte:</strong> <span th:text="${animal.porte}"></span>
+        </p>
+
+        <p th:if="${animal.dono != null}">
+            <strong>Dono:</strong>
+            <a th:href="@{/clientes/{id}(id=${animal.dono.id})}" th:text="${animal.dono.nome}"></a>
+            — <strong>Telefone:</strong> <span th:text="${animal.dono.telefone}"></span>
+        </p>
+
+        <p class="acoes-topo">
+            <a th:href="@{/animais}" class="botao botao-secundario">Voltar para bichos</a>
+            <a th:href="@{/atendimentos/novo}" class="botao">Novo atendimento</a>
+        </p>
+
+        <h2>Histórico de Atendimentos</h2>
+
+        <p th:if="${atendimentos.isEmpty()}">Nenhum atendimento registrado para este bicho até o momento.</p>
+
+        <table th:if="${!atendimentos.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Serviço</th>
+                    <th>Valor</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="atendimento : ${atendimentos}">
+                    <td th:text="${atendimento.dataAtendimento != null ? #temporals.format(atendimento.dataAtendimento, 'dd/MM/yyyy') : ''}"></td>
+                    <td th:text="${atendimento.dataAtendimento != null ? #temporals.format(atendimento.dataAtendimento, 'HH:mm') : ''}"></td>
+                    <td th:text="${atendimento.tipoServico != null ? atendimento.tipoServico.descricao : ''}"></td>
+                    <td th:text="${atendimento.valor != null ? 'R$ ' + #numbers.formatDecimal(atendimento.valor, 1, 'POINT', 2, 'COMMA') : ''}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="' badge-' + ${atendimento.status != null ? atendimento.status.name().toLowerCase() : 'marcado'}"
+                              th:text="${atendimento.status != null ? atendimento.status.descricao : 'Marcado'}"></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

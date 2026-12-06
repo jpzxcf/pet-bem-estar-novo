@@ -53,7 +53,11 @@
             <tbody>
                 <tr th:each="atendimento : ${atendimentos}">
                     <td th:text="${atendimento.id}"></td>
-                    <td th:text="${atendimento.animalAtendido != null ? atendimento.animalAtendido.nome : ''}"></td>
+                    <td>
+                        <a th:if="${atendimento.animalAtendido != null}"
+                           th:href="@{/animais/{id}(id=${atendimento.animalAtendido.id})}"
+                           th:text="${atendimento.animalAtendido.nome}"></a>
+                    </td>
                     <td th:text="${atendimento.nomeCliente != null ? atendimento.nomeCliente.nome : ''}"></td>
                     <td th:text="${atendimento.tipoServico != null ? atendimento.tipoServico.descricao : ''}"></td>
                     <td th:text="${atendimento.dataAtendimento != null ? #temporals.format(atendimento.dataAtendimento, 'dd/MM/yyyy') : ''}"></td>
