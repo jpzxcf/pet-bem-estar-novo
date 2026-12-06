@@ -24,16 +24,48 @@
     <main class="conteudo">
         <h1>Faturamento Mensal</h1>
 
-        <form class="barra-busca" th:action="@{/faturamento}" method="get">
-            <input type="month" name="mes" th:value="${mesSelecionado}" aria-label="Selecionar mês">
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <form class="filtro-faturamento" th:action="@{/faturamento}" method="get">
+            <div class="campo-filtro">
+                <label for="mes">Mês:</label>
+                <select id="mes" name="mes">
+                    <option value="1" th:selected="${mesSelecionado == 1}">Janeiro</option>
+                    <option value="2" th:selected="${mesSelecionado == 2}">Fevereiro</option>
+                    <option value="3" th:selected="${mesSelecionado == 3}">Março</option>
+                    <option value="4" th:selected="${mesSelecionado == 4}">Abril</option>
+                    <option value="5" th:selected="${mesSelecionado == 5}">Maio</option>
+                    <option value="6" th:selected="${mesSelecionado == 6}">Junho</option>
+                    <option value="7" th:selected="${mesSelecionado == 7}">Julho</option>
+                    <option value="8" th:selected="${mesSelecionado == 8}">Agosto</option>
+                    <option value="9" th:selected="${mesSelecionado == 9}">Setembro</option>
+                    <option value="10" th:selected="${mesSelecionado == 10}">Outubro</option>
+                    <option value="11" th:selected="${mesSelecionado == 11}">Novembro</option>
+                    <option value="12" th:selected="${mesSelecionado == 12}">Dezembro</option>
+                </select>
+            </div>
+
+            <div class="campo-filtro">
+                <label for="dia">Dia (opcional):</label>
+                <input type="number" id="dia" name="dia" min="1" max="31"
+                       th:value="${diaSelecionado}" placeholder="Mês todo">
+            </div>
+
+            <div class="campo-filtro">
+                <label for="ano">Ano:</label>
+                <input type="number" id="ano" name="ano" min="2000" max="2100"
+                       th:value="${anoSelecionado}">
+            </div>
+
             <div class="busca-acoes">
                 <button type="submit" class="botao">Consultar</button>
+                <a th:href="@{/faturamento}" class="botao-secundario">Mês atual</a>
             </div>
         </form>
 
         <div class="resumo-cards">
             <div class="card-resumo">
-                <span class="card-rotulo">Total recebido no mês (somente realizados)</span>
+                <span class="card-rotulo" th:text="${rotuloPeriodo}">Total recebido no mês (somente realizados)</span>
                 <strong class="card-valor"
                         th:text="${'R$ ' + #numbers.formatDecimal(totalFaturamento, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
             </div>
@@ -43,7 +75,7 @@
             </div>
         </div>
 
-        <p th:if="${atendimentos.isEmpty()}">Nenhum atendimento realizado encontrado para o mês selecionado.</p>
+        <p th:if="${atendimentos.isEmpty()}">Nenhum atendimento realizado encontrado para o período selecionado.</p>
 
         <table th:if="${!atendimentos.isEmpty()}">
             <thead>

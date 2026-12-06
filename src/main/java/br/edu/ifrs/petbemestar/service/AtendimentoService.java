@@ -103,6 +103,18 @@ public class AtendimentoService {
 		return AtendimentoDAO.calcularFaturamentoNoPeriodo(inicio, fim);
 	}
 
+	public List<Atendimento> listarRealizadosNoDia(LocalDate dia) {
+		LocalDateTime inicio = dia.atStartOfDay();
+		LocalDateTime fim = dia.plusDays(1).atStartOfDay();
+		return AtendimentoDAO.listarRealizadosNoPeriodo(inicio, fim);
+	}
+
+	public BigDecimal calcularFaturamentoDiario(LocalDate dia) {
+		LocalDateTime inicio = dia.atStartOfDay();
+		LocalDateTime fim = dia.plusDays(1).atStartOfDay();
+		return AtendimentoDAO.calcularFaturamentoNoPeriodo(inicio, fim);
+	}
+
 	public List<Atendimento> listarDoDia(LocalDate dia) {
 		LocalDateTime inicio = dia.atStartOfDay();
 		LocalDateTime fim = dia.plusDays(1).atStartOfDay();

@@ -421,3 +421,25 @@ body.pagina-login {
 .botao-perigo:hover {
     background-color: #9e1f1f;
 }
+
+.filtro-faturamento {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    background-color: #FFFFFF;
+    padding: 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(59, 58, 54, 0.08);
+    margin-bottom: 20px;
+}
+
+.filtro-faturamento .campo-filtro {
+    flex: 1;
+    min-width: 130px;
+    margin-bottom: 0;
+}
+
+.filtro-faturamento .busca-acoes {
+    margin-bottom: 0;
+}
