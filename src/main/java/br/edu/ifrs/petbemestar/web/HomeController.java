@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
+import br.edu.ifrs.petbemestar.dominio.StatusAtendimento;
 import br.edu.ifrs.petbemestar.service.AtendimentoService;
 
 @Controller
@@ -26,6 +27,7 @@ public class HomeController {
 
         model.addAttribute("hoje", hoje);
         model.addAttribute("atendimentosHoje", atendimentosHoje);
+        model.addAttribute("statusOpcoes", StatusAtendimento.values());
         return "inicio";
     }
 }

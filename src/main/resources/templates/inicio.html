@@ -59,9 +59,15 @@
                     <td th:text="${atendimento.tipoServico != null ? atendimento.tipoServico.descricao : ''}"></td>
                     <td th:text="${'R$ ' + #numbers.formatDecimal(atendimento.valor, 1, 'POINT', 2, 'COMMA')}"></td>
                     <td>
-                        <span class="badge"
-                              th:classappend="' badge-' + ${atendimento.status.name().toLowerCase()}"
-                              th:text="${atendimento.status.descricao}"></span>
+                        <form th:action="@{/atendimentos/{id}/status(id=${atendimento.id})}" method="post" class="status-form">
+                            <input type="hidden" name="origem" value="home">
+                            <select name="status" onchange="this.form.submit()" aria-label="Alterar situação">
+                                <option th:each="s : ${statusOpcoes}"
+                                        th:value="${s}"
+                                        th:text="${s.descricao}"
+                                        th:selected="${atendimento.status == s}"></option>
+                            </select>
+                        </form>
                     </td>
                 </tr>
             </tbody>
