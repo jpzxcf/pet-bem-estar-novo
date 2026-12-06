@@ -9,8 +9,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import br.edu.ifrs.petbemestar.dominio.Animal;
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
-import br.edu.ifrs.petbemestar.dominio.Cliente;
+import br.edu.ifrs.petbemestar.dominio.TipoServico;
 import br.edu.ifrs.petbemestar.service.AnimalService;
 import br.edu.ifrs.petbemestar.service.AtendimentoService;
 import br.edu.ifrs.petbemestar.service.ClienteService;
@@ -21,21 +22,19 @@ public class AtendimentoController {
 
     private final AtendimentoService atendimentoService;
     private final ClienteService clienteService;
-	private final AnimalService animalService;
+    private final AnimalService animalService;
 
     public AtendimentoController(AtendimentoService atendimentoService, ClienteService clienteService, AnimalService animalService) {
         this.atendimentoService = atendimentoService;
         this.clienteService = clienteService;
         this.animalService = animalService;
     }
-    
-    private void carregarOpcoesFormulario(Model model, Long clienteId) {
-        model.addAttribute("clientes", clienteService.listarTodos());
-        model.addAttribute("animais", clienteId != null
-                ? clienteService.listarAnimais(clienteId)
-                : animalService.listarTodos());
+
+    private void carregarOpcoesFormulario(Model model) {
+        model.addAttribute("animais", animalService.listarTodos());
+        model.addAttribute("tiposServico", TipoServico.values());
     }
-    
+
     @GetMapping("/atendimentos")
     public String listar(@RequestParam(name = "nome", required = false) String nome, Model model) {
         if (nome != null && !nome.isBlank()) {
@@ -48,34 +47,34 @@ public class AtendimentoController {
     }
 
     @GetMapping("/atendimentos/novo")
-    public String novo(@RequestParam(required = false) Long clienteId, Model model) {
-        Atendimento atendimento = new Atendimento();
-        if (clienteId != null) {
-            Cliente c = new Cliente();
-            c.setId(clienteId);
-            atendimento.setNomeCliente(c);
-        }
-        model.addAttribute("atendimento", atendimento);
-        carregarOpcoesFormulario(model, clienteId);
+    public String novo(Model model) {
+        model.addAttribute("atendimento", new Atendimento());
+        carregarOpcoesFormulario(model);
         return "form-atendimento";
     }
 
     @GetMapping("/atendimentos/editar/{id}")
-    public String editar(@PathVariable Long id,@RequestParam(required = false) Long clienteId,Model model) {
+    public String editar(@PathVariable Long id, Model model) {
         Atendimento atendimento = atendimentoService.buscarPorId(id);
-        Long idCliente = (clienteId != null) ? clienteId : atendimento.getNomeCliente().getId();
         model.addAttribute("atendimento", atendimento);
-        carregarOpcoesFormulario(model, idCliente);
+        carregarOpcoesFormulario(model);
         return "form-atendimento";
     }
 
     @PostMapping("/atendimentos/salvar")
-    public String salvar(@Valid @ModelAttribute("atendimento") Atendimento atendimento,BindingResult result,Model model) {
+    public String salvar(@Valid @ModelAttribute("atendimento") Atendimento atendimento, BindingResult result, Model model) {
         if (result.hasErrors()) {
-        	model.addAttribute("erro", "Preencha cliente, animal e uma data válida.");
-            model.addAttribute("clientes", clienteService.listarTodos());
-            model.addAttribute("animais", animalService.listarTodos());
+            model.addAttribute("erro", "Preencha todos os campos obrigatórios corretamente.");
+            carregarOpcoesFormulario(model);
             return "form-atendimento";
+        }
+
+        if (atendimento.getAnimalAtendido() != null && atendimento.getAnimalAtendido().getId() != null) {
+            Animal animal = animalService.buscarPorId(atendimento.getAnimalAtendido().getId());
+            if (animal != null) {
+                atendimento.setAnimalAtendido(animal);
+                atendimento.setNomeCliente(animal.getDono());
+            }
         }
 
         if (atendimento.getId() == null) {

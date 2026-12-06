@@ -1,17 +1,20 @@
 package br.edu.ifrs.petbemestar.dominio;
 
-import java.sql.Date;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
 
@@ -22,22 +25,31 @@ public class Atendimento {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull(message = "O Cliente é obrigatório")
     @ManyToOne
     @JoinColumn(name = "cliente_id")
     private Cliente nomeCliente;
 
-    @NotNull(message = "O Animal é obrigatório")
+    @NotNull(message = "O animal é obrigatório")
     @ManyToOne
     @JoinColumn(name = "animal_id")
     private Animal animalAtendido;
 
-    @NotNull(message = "A data do atendimento é obrigatória")
+    @NotNull(message = "O tipo de serviço é obrigatório")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_servico", nullable = false)
+    private TipoServico tipoServico;
+
+    @NotNull(message = "A data e horário do atendimento são obrigatórios")
     @FutureOrPresent(message = "A data não pode ser no passado")
     @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
-    @Column(name = "data_atendimento")
+    @Column(name = "data_atendimento", nullable = false)
     private LocalDateTime dataAtendimento;
-    	
+
+    @NotNull(message = "O valor é obrigatório")
+    @DecimalMin(value = "0.01", message = "O valor deve ser maior que zero")
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal valor;
+
     public Long getId() {
         return id;
     }
@@ -62,6 +74,14 @@ public class Atendimento {
         this.animalAtendido = animalAtendido;
     }
 
+    public TipoServico getTipoServico() {
+        return tipoServico;
+    }
+
+    public void setTipoServico(TipoServico tipoServico) {
+        this.tipoServico = tipoServico;
+    }
+
     public LocalDateTime getDataAtendimento() {
         return dataAtendimento;
     }
@@ -70,6 +90,11 @@ public class Atendimento {
         this.dataAtendimento = dataAtendimento;
     }
 
-    
-    
+    public BigDecimal getValor() {
+        return valor;
+    }
+
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
+    }
 }

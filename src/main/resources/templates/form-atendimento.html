@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro de Bicho - Pet Bem-Estar</title>
+    <title>Atendimento - Pet Bem-Estar</title>
     <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
@@ -25,40 +25,43 @@
         <p class="erro" th:if="${erro}" th:text="${erro}"></p>
 
         <form class="form-card"
-              th:classappend="${atendimento.id == null} ? ' form-card-centro' : ''"
               th:action="@{/atendimentos/salvar}"
               th:object="${atendimento}"
               method="post">
             <input type="hidden" th:field="*{id}">
 
             <div>
-                <label for="nomeCliente">Cliente:</label>
-                <select id="nomeCliente" th:field="*{nomeCliente}" onchange="window.location.href = '?clienteId=' + this.value">
-                    <option value="">Selecione o cliente...</option>
-                    <option th:each="c : ${clientes}"
-                            th:value="${c.id}"
-                            th:text="${c.nome}">Cliente</option>
-                </select>
-                <span th:if="${#fields.hasErrors('nomeCliente')}" th:errors="*{nomeCliente}"></span>
-            </div>
-
-            <div>
-                <label for="animalAtendido">Animal atendido:</label>
-                <select id="animalAtendido"
-                        th:field="*{animalAtendido}"
-                        th:disabled="${atendimento.nomeCliente == null or atendimento.nomeCliente.id == null}">
-                    <option value="">Selecione um bicho</option>
+                <label for="animalAtendido">Bicho:</label>
+                <select id="animalAtendido" th:field="*{animalAtendido}">
+                    <option value="">Selecione um bicho...</option>
                     <option th:each="a : ${animais}"
                             th:value="${a.id}"
-                            th:text="${a.nome}">Animal</option>
+                            th:text="${a.nome + (a.dono != null ? ' — ' + a.dono.nome : '')}">Animal</option>
                 </select>
                 <span th:if="${#fields.hasErrors('animalAtendido')}" th:errors="*{animalAtendido}"></span>
             </div>
 
             <div>
-                <label for="dataAtendimento">Data e hora do atendimento:</label>
+                <label for="tipoServico">Serviço:</label>
+                <select id="tipoServico" th:field="*{tipoServico}">
+                    <option value="">Selecione o serviço...</option>
+                    <option th:each="t : ${tiposServico}"
+                            th:value="${t}"
+                            th:text="${t.descricao}">Serviço</option>
+                </select>
+                <span th:if="${#fields.hasErrors('tipoServico')}" th:errors="*{tipoServico}"></span>
+            </div>
+
+            <div>
+                <label for="dataAtendimento">Dia e horário:</label>
                 <input type="datetime-local" id="dataAtendimento" th:field="*{dataAtendimento}">
                 <span th:if="${#fields.hasErrors('dataAtendimento')}" th:errors="*{dataAtendimento}"></span>
+            </div>
+
+            <div>
+                <label for="valor">Valor (R$):</label>
+                <input type="number" id="valor" th:field="*{valor}" step="0.01" min="0.01" placeholder="Ex.: 65.00">
+                <span th:if="${#fields.hasErrors('valor')}" th:errors="*{valor}"></span>
             </div>
 
             <div class="form-acoes">
