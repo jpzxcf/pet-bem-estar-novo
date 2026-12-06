@@ -1,11 +1,12 @@
 package br.edu.ifrs.petbemestar.dao;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import br.edu.ifrs.petbemestar.dominio.Animal;
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
+import br.edu.ifrs.petbemestar.dominio.StatusAtendimento;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -65,14 +66,18 @@ public class AtendimentoDAOJPA implements AtendimentoDAO {
 	        return em.find(Atendimento.class, id);
 	    }
 
-
-
-
-
-
-
-
-
-
-
+	    @Override
+	    public boolean existeConflitoHorario(LocalDateTime dataAtendimento, Long ignorarId) {
+	        Long total = em.createQuery(
+	                "SELECT COUNT(a) FROM Atendimento a " +
+	                "WHERE a.dataAtendimento = :data " +
+	                "AND a.status <> :desmarcado " +
+	                "AND (:ignorarId IS NULL OR a.id <> :ignorarId)",
+	                Long.class)
+	                .setParameter("data", dataAtendimento)
+	                .setParameter("desmarcado", StatusAtendimento.DESMARCADO)
+	                .setParameter("ignorarId", ignorarId)
+	                .getSingleResult();
+	        return total != null && total > 0;
+	    }
 }

@@ -1,9 +1,9 @@
 package br.edu.ifrs.petbemestar.dao;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
-import br.edu.ifrs.petbemestar.dominio.Cliente;
 
 public interface AtendimentoDAO {
 	List<Atendimento> listarTodos();
@@ -13,5 +13,5 @@ public interface AtendimentoDAO {
 	void atualizar(Atendimento atendimento);
 	void remover(Long id);
 	List<Atendimento> listarPorCliente(Long clienteId);
-	
+	boolean existeConflitoHorario(LocalDateTime dataAtendimento, Long ignorarId);
 }

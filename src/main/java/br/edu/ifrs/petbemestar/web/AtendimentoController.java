@@ -82,12 +82,18 @@ public class AtendimentoController {
             }
         }
 
-        if (atendimento.getId() == null) {
-            atendimentoService.salvar(atendimento);
-        } else {
-            atendimentoService.atualizar(atendimento);
+        try {
+            if (atendimento.getId() == null) {
+                atendimentoService.salvar(atendimento);
+            } else {
+                atendimentoService.atualizar(atendimento);
+            }
+            return "redirect:/atendimentos";
+        } catch (RegraDeNegocioException e) {
+            model.addAttribute("erro", e.getMessage());
+            carregarOpcoesFormulario(model);
+            return "form-atendimento";
         }
-        return "redirect:/atendimentos";
     }
 
     @PostMapping("/atendimentos/{id}/status")

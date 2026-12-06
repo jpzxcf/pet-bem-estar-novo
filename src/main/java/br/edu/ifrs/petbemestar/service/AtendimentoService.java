@@ -1,5 +1,6 @@
 package br.edu.ifrs.petbemestar.service;
 
+import java.time.DayOfWeek;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -7,6 +8,7 @@ import org.springframework.stereotype.Service;
 import br.edu.ifrs.petbemestar.dao.AtendimentoDAO;
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
 import br.edu.ifrs.petbemestar.dominio.StatusAtendimento;
+import br.edu.ifrs.petbemestar.dominio.TipoServico;
 
 @Service
 public class AtendimentoService {
@@ -29,6 +31,7 @@ public class AtendimentoService {
 		if (atendimento.getStatus() == null) {
 			atendimento.setStatus(StatusAtendimento.MARCADO);
 		}
+		validarRegras(atendimento);
 		AtendimentoDAO.salvar(atendimento);
 	}
 
@@ -36,6 +39,7 @@ public class AtendimentoService {
 		if (atendimento.getStatus() == null) {
 			atendimento.setStatus(StatusAtendimento.MARCADO);
 		}
+		validarRegras(atendimento);
 		AtendimentoDAO.atualizar(atendimento);
 	}
 
@@ -45,7 +49,30 @@ public class AtendimentoService {
 			throw new RegraDeNegocioException("Atendimento não encontrado.");
 		}
 		atendimento.setStatus(novoStatus);
+		if (novoStatus != StatusAtendimento.DESMARCADO
+				&& AtendimentoDAO.existeConflitoHorario(atendimento.getDataAtendimento(), atendimento.getId())) {
+			throw new RegraDeNegocioException("Já existe outro atendimento ocupando este dia e horário.");
+		}
 		AtendimentoDAO.atualizar(atendimento);
+	}
+
+	private void validarRegras(Atendimento atendimento) {
+		if (atendimento.getTipoServico() == TipoServico.CONSULTA && atendimento.getDataAtendimento() != null) {
+			DayOfWeek dia = atendimento.getDataAtendimento().getDayOfWeek();
+			boolean diaPermitido = dia == DayOfWeek.TUESDAY
+					|| dia == DayOfWeek.THURSDAY
+					|| dia == DayOfWeek.SATURDAY;
+			if (!diaPermitido) {
+				throw new RegraDeNegocioException(
+						"Consultas com a Dra. Fernanda só podem ser marcadas às terças, quintas ou sábados.");
+			}
+		}
+
+		if (atendimento.getStatus() != StatusAtendimento.DESMARCADO && atendimento.getDataAtendimento() != null) {
+			if (AtendimentoDAO.existeConflitoHorario(atendimento.getDataAtendimento(), atendimento.getId())) {
+				throw new RegraDeNegocioException("Já existe um atendimento marcado para este dia e horário.");
+			}
+		}
 	}
 	
 	public void remover(Long id) {
